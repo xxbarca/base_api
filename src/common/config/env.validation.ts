@@ -1,7 +1,4 @@
-const DEVELOPMENT_ORIGINS = [
-  'http://localhost:3100',
-  'http://127.0.0.1:3100',
-];
+const DEVELOPMENT_ORIGINS = ['http://localhost:3100', 'http://127.0.0.1:3100'];
 
 const INVALID_PRODUCTION_SECRETS = new Set([
   'dev-only-change-me',
@@ -53,7 +50,9 @@ function validatePort(env: Environment, key: string, errors: string[]): void {
 function validatePrefix(env: Environment, errors: string[]): void {
   const prefix = text(env.API_PREFIX) || 'api/v1';
   if (!/^[A-Za-z0-9-]+(\/[A-Za-z0-9-]+)*$/.test(prefix)) {
-    errors.push('API_PREFIX 只能由字母、数字、连字符和斜杠组成，且不能以斜杠开头或结尾');
+    errors.push(
+      'API_PREFIX 只能由字母、数字、连字符和斜杠组成，且不能以斜杠开头或结尾',
+    );
   }
   env.API_PREFIX = prefix;
 }

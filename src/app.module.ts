@@ -13,10 +13,7 @@ const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production', 'test']);
 function resolveEnvFilePaths(): string[] {
   const raw = (process.env.NODE_ENV ?? 'development').trim();
   const nodeEnv = SUPPORTED_ENVIRONMENTS.has(raw) ? raw : 'development';
-  return [
-    `.env.${nodeEnv}`,
-    '.env',
-  ];
+  return [`.env.${nodeEnv}`, '.env'];
 }
 
 @Module({
