@@ -5,6 +5,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import type { NextFunction, Request, Response } from 'express';
+import { ResponseInterceptor } from '@/common/interceptors/response.interceptor';
 
 // 配置已经校验过，这里统一使用归一化后的值，避免启动逻辑直接读裸 process.env。
 // 订单日期、优惠券有效期和统计口径统一按北京时间，避免部署机器时区不同造成跨日。
@@ -39,6 +40,9 @@ async function bootstrap(): Promise<void> {
   });
   // 6. 变更请求同源校验，防 CSRF
   app.use(assertSameOriginForMutations(allowedOrigins));
+
+  // 7. 设置统一响应
+  app.useGlobalInterceptors(new ResponseInterceptor());
   app.enableShutdownHooks();
 
   const swaggerEnabled =
