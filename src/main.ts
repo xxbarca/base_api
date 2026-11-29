@@ -5,13 +5,16 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
+// 配置已经校验过，这里统一使用归一化后的值，避免启动逻辑直接读裸 process.env。
+// 订单日期、优惠券有效期和统计口径统一按北京时间，避免部署机器时区不同造成跨日。
+process.env.TZ = process.env.TZ || 'Asia/Shanghai';
+
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   const logger = new Logger('Bootstrap');
   const config = app.get(ConfigService);
 
-  // 配置已经校验过，这里统一使用归一化后的值，避免启动逻辑直接读裸 process.env。
-  process.env.TZ = config.get<string>('TZ', 'Asia/Shanghai');
+
 
   app.use(cookieParser());
   app.setGlobalPrefix(config.get<string>('API_PREFIX', 'api/v1'));

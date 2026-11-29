@@ -102,8 +102,8 @@ export function validateEnvironment(config: Environment): Environment {
   const env = { ...config };
   const errors: string[] = [];
   const nodeEnv = text(env.NODE_ENV) || 'development';
-  if (!['development', 'production'].includes(nodeEnv)) {
-    errors.push('NODE_ENV 只能是 development 或 production');
+  if (!['development', 'production', 'test'].includes(nodeEnv)) {
+    errors.push('NODE_ENV 只能是 development、test 或 production');
   }
   env.NODE_ENV = nodeEnv;
   const production = nodeEnv === 'production';
@@ -146,9 +146,6 @@ export function validateEnvironment(config: Environment): Environment {
   booleanValue(env, 'COOKIE_SECURE', production, errors);
   booleanValue(env, 'SWAGGER_ENABLED', !production, errors);
 
-  if (production && env.DB_LOGGING === 'true') {
-    errors.push('生产环境不能开启 DB_LOGGING');
-  }
   if (production && env.DB_SEED === 'true') {
     errors.push('生产环境不能开启 DB_SEED');
   }

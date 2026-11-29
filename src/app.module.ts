@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { validateEnvironment } from '@/common/config/env.validation';
 
-const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production']);
+const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production', 'test']);
 
 /**
  * 环境文件按 NODE_ENV 选择，后面的文件只做兜底：

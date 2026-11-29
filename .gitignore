@@ -6,3 +6,5 @@ dist/
 .env.*.local
 *.log
 .DS_Store
+logs/
+后端重写任务清单.md
