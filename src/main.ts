@@ -7,6 +7,7 @@ import { AppModule } from './app.module';
 import type { NextFunction, Request, Response } from 'express';
 import { ResponseInterceptor } from '@/common/interceptors/response.interceptor';
 import { HttpExceptionFilter } from '@/common/filters/http-exception.filter';
+import { AppValidationPipe } from '@/common/pipes/validation.pipe';
 
 // 配置已经校验过，这里统一使用归一化后的值，避免启动逻辑直接读裸 process.env。
 // 订单日期、优惠券有效期和统计口径统一按北京时间，避免部署机器时区不同造成跨日。
@@ -43,8 +44,8 @@ async function bootstrap(): Promise<void> {
   app.use(assertSameOriginForMutations(allowedOrigins));
 
   // 7. 设置统一响应
+  app.useGlobalPipes(new AppValidationPipe());
   app.useGlobalInterceptors(new ResponseInterceptor());
-  //
   app.useGlobalFilters(new HttpExceptionFilter());
   app.enableShutdownHooks();
 
