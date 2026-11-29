@@ -82,7 +82,7 @@ NODE_ENV=production   → .env.production  → .env
 | `NODE_ENV` | `development` | `production` | 由启动脚本注入 |
 | `PORT` | `3200` | 1-65535 | 服务端口 |
 | `API_PREFIX` | `api/v1` | 不能以 `/` 开头或结尾 | 全局路由前缀 |
-| `SWAGGER_ENABLED` | `true` | 当前必须 `false` | 生产 Swagger 开关 |
+| `SWAGGER_ENABLED` | `true` | 默认 `false`，可显式开启 | 生产 Swagger 开关 |
 | `ADMIN_ORIGINS` | 本地 3100 | HTTPS 来源，逗号分隔 | 后台跨源白名单 |
 | `TZ` | `Asia/Shanghai` | 只能是 `Asia/Shanghai` | 统一时区 |
 | `DB_HOST` | `127.0.0.1` | 必填 | 数据库主机 |
@@ -109,7 +109,7 @@ openssl rand -hex 32
 - `DB_PASSWORD` 少于 8 位
 - `ADMIN_ORIGINS` 不是 HTTPS
 - `COOKIE_SECURE` 不是 `true`
-- 生产环境开启了 `DB_SEED`、`DB_LOGGING` 或 Swagger
+- 生产环境开启了 `DB_SEED` 或 `DB_LOGGING`
 
 ## PM2 启动
 
@@ -212,7 +212,7 @@ base_api/
 
 - 当前没有 `.env.test` 文件；使用 `start:test` 前需要补 `.env.test`，否则会使用 `.env` 和代码默认值。
 - 当前没有加载 `.env.local` 和 `.env.<NODE_ENV>.local`。
-- 生产环境当前不允许 `SWAGGER_ENABLED=true`；这与 GEN-01 的“生产可显式开启”还有差异，待 P0-02 对齐。
+- 生产环境 `SWAGGER_ENABLED` 默认关闭，也可显式设为 `true` 开启；开启后接口文档会对外暴露，只建议临时联调使用。
 - `.env.example` 是开发模板；复制为 `.env.production` 后必须替换生产密钥和数据库密码。
 - 健康检查还是裸 JSON，统一响应结构在 P0-03 实现。
 

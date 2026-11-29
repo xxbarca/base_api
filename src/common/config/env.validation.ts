@@ -146,15 +146,17 @@ export function validateEnvironment(config: Environment): Environment {
   booleanValue(env, 'COOKIE_SECURE', production, errors);
   booleanValue(env, 'SWAGGER_ENABLED', !production, errors);
 
+  if (production && env.DB_LOGGING === 'true') {
+    errors.push('生产环境不能开启 DB_LOGGING');
+  }
+
   if (production && env.DB_SEED === 'true') {
     errors.push('生产环境不能开启 DB_SEED');
   }
   if (production && env.COOKIE_SECURE !== 'true') {
     errors.push('生产环境 COOKIE_SECURE 必须为 true');
   }
-  if (production && env.SWAGGER_ENABLED === 'true') {
-    errors.push('生产环境 SWAGGER_ENABLED 必须为 false');
-  }
+
   validateOrigins(env, production, errors);
 
   if (errors.length) {

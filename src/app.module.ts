@@ -7,7 +7,7 @@ const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production', 'test']);
 
 /**
  * 环境文件按 NODE_ENV 选择，后面的文件只做兜底：
- * .env.<env>.local > .env.<env> > .env.local > .env。
+ * .env.<NODE_ENV> > .env。
  * NODE_ENV 必须由启动脚本或部署平台注入，不能靠环境文件自己声明。
  */
 function resolveEnvFilePaths(): string[] {
