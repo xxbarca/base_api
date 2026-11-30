@@ -1,4 +1,4 @@
-export interface PaginatedMeta {
+export interface PaginateMeta {
   page: number;
   pageSize: number;
   total: number;
@@ -7,7 +7,7 @@ export interface PaginatedMeta {
   hasPrevious: boolean;
 }
 
-export interface PaginatedResult<T> {
+export interface PaginateResult<T> {
   items: T[];
-  meta: PaginatedMeta;
+  meta: PaginateMeta;
 }
