@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { validateEnvironment } from '@/common/config/env.validation';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { createDatabaseOptions } from '@/database/typeorm-options';
+import { DatabaseModule } from '@/database/database.module';
 
 const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production', 'test']);
 
@@ -23,6 +26,25 @@ function resolveEnvFilePaths(): string[] {
       envFilePath: resolveEnvFilePaths(),
       validate: validateEnvironment,
     }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        ...createDatabaseOptions({
+          host: config.get<string>('DB_HOST', '127.0.0.1'),
+          port: Number(config.get<string>('DB_PORT', '3306')),
+          username: config.get<string>('DB_USERNAME', 'root'),
+          password: config.get<string>('DB_PASSWORD', ''),
+          database: config.get<string>('DB_DATABASE', 'base_api'),
+          timezone: config.get<string>('DB_TIMEZONE', '+08:00'),
+          logging: config.get<string>('DB_LOGGING', 'false') === 'true',
+          migrationsRun:
+            config.get<string>('DB_MIGRATIONS_RUN', 'false') === 'true',
+        }),
+        retryAttempts: 3,
+        retryDelay: 2000,
+      }),
+    }),
+    DatabaseModule,
   ],
   controllers: [AppController],
 })

@@ -66,6 +66,9 @@ async function bootstrap(): Promise<void> {
 
   await app.listen(port);
   logger.log(`app listening on http://localhost:${port}/${prefix}`);
+  logger.log(
+    `database target: ${config.get('DB_HOST')}:${config.get('DB_PORT')}/${config.get('DB_DATABASE')}`,
+  );
 }
 
 /**
