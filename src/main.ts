@@ -8,6 +8,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { ResponseInterceptor } from '@/common/interceptors/response.interceptor';
 import { HttpExceptionFilter } from '@/common/filters/http-exception.filter';
 import { AppValidationPipe } from '@/common/pipes/validation.pipe';
+import { ADMIN_SESSION_COOKIE } from '@/modules/auth/auth.constants';
 
 // 配置已经校验过，这里统一使用归一化后的值，避免启动逻辑直接读裸 process.env。
 // 订单日期、优惠券有效期和统计口径统一按北京时间，避免部署机器时区不同造成跨日。
@@ -56,7 +57,7 @@ async function bootstrap(): Promise<void> {
       .setTitle('base_api')
       .setDescription('后端重写脚手架')
       .setVersion('0.1.0')
-      .addCookieAuth('ny_admin_session')
+      .addCookieAuth(ADMIN_SESSION_COOKIE)
       .build();
     const document = SwaggerModule.createDocument(app, documentConfig);
     SwaggerModule.setup('docs', app, document, {
