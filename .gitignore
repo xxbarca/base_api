@@ -8,3 +8,7 @@ dist/
 .DS_Store
 logs/
 后端重写任务清单.md
+coverage/
+*.tsbuildinfo
+.pnpm-store/
+
