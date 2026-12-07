@@ -5,6 +5,7 @@ import { validateEnvironment } from '@/common/config/env.validation';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { createDatabaseOptions } from '@/database/typeorm-options';
 import { DatabaseModule } from '@/database/database.module';
+import { AuthModule } from '@/modules/auth/auth.module';
 
 const SUPPORTED_ENVIRONMENTS = new Set(['development', 'production', 'test']);
 
@@ -45,6 +46,7 @@ function resolveEnvFilePaths(): string[] {
       }),
     }),
     DatabaseModule,
+    AuthModule,
   ],
   controllers: [AppController],
 })
